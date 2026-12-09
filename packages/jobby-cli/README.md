@@ -4,18 +4,23 @@ Command-line interface for searching LinkedIn job postings. Supports multiple ou
 
 ## Installation
 
+`jobby-cli` is not published to npm yet. Install it from the monorepo root, which builds the packages and puts the `jobby` command on your PATH:
+
 ```bash
-npm install -g jobby-cli
+npm install
+npm run link
 ```
 
-Or run directly from the monorepo:
+Or run it without installing, from inside the monorepo:
 
 ```bash
 npm run build
 npx jobby
 ```
 
-Requires Node.js >= 22.0.0.
+Only run `npx jobby` inside the monorepo. Outside it, npx downloads an unrelated package named `jobby` from npm.
+
+Requires Node.js >= 22.0.0. See [Installing the CLI globally](../../docs/development.md#installing-the-cli-globally) for how the link works and how to remove it.
 
 ## Quick Start
 

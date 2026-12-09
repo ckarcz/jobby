@@ -30,6 +30,14 @@ npm install
 npm run build
 ```
 
+To put the `jobby` command on your PATH so it runs from any folder:
+
+```bash
+npm run link
+```
+
+This builds the packages and globally links `jobby-cli` to your local copy with [`npm link`](https://docs.npmjs.com/cli/commands/npm-link). The packages are not published to npm yet, so `npm install -g jobby-cli` does not work. See [Installing the CLI globally](./docs/development.md#installing-the-cli-globally) for details.
+
 ### Usage
 
 #### Client Library
@@ -298,6 +306,7 @@ See the [MCP server documentation](./packages/jobby-mcp/README.md) for full setu
 |--------|---------|-------------|
 | `clean` | `npm run clean --workspaces` | Remove build artifacts from all packages |
 | `build` | `npm run build --workspaces` | Build (compile TypeScript) all packages |
+| `link` | `npm run build && npm link -w jobby-cli` | Build, then globally link `jobby-cli` so `jobby` is on your PATH |
 | `lint` | `npm run lint --workspaces` | Lint all packages |
 | `lint:fix` | `npm run lint:fix --workspaces` | Lint all packages with auto-fix |
 | `test` | `npm run test:unit` | Alias for `test:unit` |

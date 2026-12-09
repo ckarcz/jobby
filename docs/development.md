@@ -29,6 +29,27 @@ npm run build -w packages/jobby-mcp
 
 Build order matters: `jobby-client` must be built before `jobby-cli` or `jobby-mcp`.
 
+## Installing the CLI globally
+
+To run `jobby` from any folder, link the CLI into your global npm packages:
+
+```bash
+npm run link
+```
+
+This runs `npm run build`, then `npm link -w jobby-cli`. The global `jobby` command is a symlink to `packages/jobby-cli/dist/bin.js` in your checkout, so:
+
+- After code changes, run `npm run build` and `jobby` uses the new build. You don't need to link again.
+- If you move or delete the checkout, the command breaks. Run `npm run link` again from the new location.
+
+With a Node version manager (fnm, nvm), each Node version has its own global packages. `jobby` is only on your PATH while the Node version you linked with is active. Link again under each version you use, or run it through the manager, e.g. `fnm exec --using=22 jobby`.
+
+To remove the global command:
+
+```bash
+npm rm -g jobby-cli
+```
+
 ## Cleaning
 
 ```bash
