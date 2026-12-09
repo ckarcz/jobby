@@ -44,6 +44,7 @@
 |---|---|---|
 | `clean` | `npm run clean --workspaces` | Runs `clean` in all packages (removes `dist/`, `coverage/`, `*.tsbuildinfo`) |
 | `build` | `npm run build --workspaces` | Runs `build` (tsc) in all packages |
+| `link` | `npm run build && npm link -w jobby-cli` | Builds, then links `jobby-cli` globally so `jobby` runs from any folder (on the active Node version) |
 | `lint` | `npm run lint --workspaces` | Runs ESLint check in all packages |
 | `lint:fix` | `npm run lint:fix --workspaces` | Runs ESLint with auto-fix in all packages |
 | `test` | `npm run test:unit` | Alias for `test:unit` |
